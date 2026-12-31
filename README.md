@@ -33,3 +33,10 @@ mvn spring-boot:run
 ~~~
 
 Use GET /products/sorted to inspect the sorted product list. The Hibernate labs also read DB_PASSWORD from the environment.
+
+
+## Local authentication labs
+
+- Skill 13 uses Create React App. Set REACT_APP_API_URL before building to override the default student API at http://localhost:8080/students.
+- Skill 14 hashes new passwords with BCrypt. Recreate disposable accounts in a fresh local database before signing in. Old plain-text entries are incompatible. This routing demo does not enforce production session or profile access controls.
+- Skill 15 requires JWT_SECRET_BASE64 at startup. Generate 32 random bytes with a secure generator, encode them as Base64 and supply the value through your local environment or secret manager. Keep it out of Git. Existing tokens need to be reissued.

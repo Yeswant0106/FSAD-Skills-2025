@@ -2,7 +2,6 @@ package com.klu.restapi.service;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.klu.restapi.entity.Course;
@@ -11,8 +10,11 @@ import com.klu.restapi.repository.CourseRepository;
 @Service
 public class CourseService {
 
-    @Autowired
-    private CourseRepository repository;
+    private final CourseRepository repository;
+
+    public CourseService(CourseRepository repository) {
+        this.repository = repository;
+    }
 
     public Course saveCourse(Course course) {
         return repository.save(course);

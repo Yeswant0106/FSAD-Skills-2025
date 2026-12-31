@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import './StudentList.css';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080/students';
+const API_URL = process.env.REACT_APP_API_URL || 'http://localhost:8080/students';
 
 const StudentList = ({ onRefresh }) => {
   const [students, setStudents] = useState([]);

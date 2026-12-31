@@ -1,0 +1,49 @@
+name: Repository checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Check tracked files and credential patterns
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re, subprocess
+          blocked = []
+          for f in subprocess.check_output(['git','ls-files','-z']).decode().split(chr(0)):
+              if not f:
+                  continue
+              p = Path(f)
+              if p.name in {'.env', '.env.local', 'id_rsa', 'id_ed25519'} or p.suffix in {'.p12', '.pfx', '.class', '.pyc'}:
+                  blocked.append(f)
+                  continue
+              if p.is_symlink() or not p.is_file() or p.stat().st_size > 2000000:
+                  continue
+              data = p.read_bytes()
+              if bytes([0]) in data:
+                  continue
+              text = data.decode(errors='replace')
+              if re.search(r'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[a-zA-Z0-9]{36,}|github_pat_[a-zA-Z0-9_]{70,}', text):
+                  blocked.append(f)
+              if p.suffix == '.properties':
+                  for line in text.splitlines():
+                      key, _, value = line.partition('=')
+                      if key.strip() == 'spring.datasource.password' and value.strip() and not value.strip().startswith(chr(36)+'{'):
+                          blocked.append(f)
+          if blocked:
+              raise SystemExit('Review tracked files: ' + ', '.join(blocked))
+          PY
+  dependencies:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          fail-on-severity: high
