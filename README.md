@@ -1,5 +1,7 @@
 # Full-stack development labs
 
+[![Full-stack lab builds](https://github.com/Yeswant0106/FSAD-Skills-2025/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Yeswant0106/FSAD-Skills-2025/actions/workflows/ci.yml)
+
 Java coursework covering Hibernate, Spring and REST APIs with React integration and deployment exercises.
 
 ## Lab index
