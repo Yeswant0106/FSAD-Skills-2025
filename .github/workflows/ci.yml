@@ -47,6 +47,6 @@ jobs:
           set -euo pipefail
           for app in Skill-10-* Skill-11-* Skill-1[234]-*/frontend; do
             echo "::group::$app"
-            (cd "$app" && npm ci --no-audit --no-fund && npm run build && test -s build/index.html)
+            (cd "$app" && npm ci --no-audit --no-fund && npm audit --audit-level=critical && npm run build && test -s build/index.html)
             echo '::endgroup::'
           done
