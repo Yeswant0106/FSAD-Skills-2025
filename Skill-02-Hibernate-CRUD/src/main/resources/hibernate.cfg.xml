@@ -18,9 +18,7 @@
             root
         </property>
 
-       <property name="hibernate.connection.password">
-    	Yeswanth@2006
-		</property>
+
 
 
         <!-- Hibernate dialect -->

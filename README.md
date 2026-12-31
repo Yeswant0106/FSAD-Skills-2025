@@ -1,0 +1,33 @@
+# Full-stack development labs
+
+Java coursework covering Hibernate, Spring and REST APIs with React integration and deployment exercises.
+
+## Lab index
+
+- [Skill 01 Git](Skill-01-Git/)
+- [Skill 02 Hibernate CRUD](Skill-02-Hibernate-CRUD/)
+- [Skill 03 HQL](Skill-03-HQL/)
+- [Skill 04 Spring DI](Skill-04-Spring-DI/)
+- [Skill 05 Autowiring](Skill-05-Autowiring/)
+- [Skill 06 Spring MVC](Skill-06-Spring-MVC/)
+- [Skill 07 RestAPI](Skill-07-RestAPI/)
+- [Skill 08 SpringBoot](Skill-08-SpringBoot/)
+- [Skill 09 Global Exception Handling](Skill-09-Global-Exception-Handling/)
+- [Skill 10 ReactManagement](Skill-10-ReactManagement/)
+- [Skill 11 ReactAPIIntegration](Skill-11-ReactAPIIntegration/)
+- [Skill 12 FullStackCRUD](Skill-12-FullStackCRUD/)
+- [Skill 13 FullStack Deployment](Skill-13-FullStack-Deployment/)
+- [Skill 14 SpringRouting](Skill-14-SpringRouting/)
+- [Skill 15 JWT Auth](Skill-15-JWT-Auth/)
+- [Skill 16 Swagger](Skill-16-Swagger/)
+
+## Start with the product API
+
+Open Skill-08-SpringBoot and review its Maven configuration. Set SPRING_DATASOURCE_URL, SPRING_DATASOURCE_USERNAME and DB_PASSWORD for a local database. Run the following with Maven and a compatible JDK.
+
+~~~sh
+cd Skill-08-SpringBoot
+mvn spring-boot:run
+~~~
+
+Use GET /products/sorted to inspect the sorted product list. The Hibernate labs also read DB_PASSWORD from the environment.

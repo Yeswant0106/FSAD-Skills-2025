@@ -11,6 +11,7 @@ public class HibernateUtil {
         try {
             sessionFactory = new Configuration()
                     .configure("hibernate.cfg.xml")
+                    .setProperty("hibernate.connection.password", System.getenv("DB_PASSWORD"))
                     .buildSessionFactory();
         } catch (Throwable ex) {
             System.err.println("SessionFactory creation failed.");
